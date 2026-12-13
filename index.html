@@ -1,26 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SyncGrades (Demo)</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top">
-  <h1>SyncGrades</h1>
-  <span class="demo">Demo project · sample data</span>
-</header>
-<main>
-  <section class="key" aria-label="Grade key">
-    <span><b class="badge E">E</b> Excellent, 90% and up</span>
-    <span><b class="badge G">G</b> Good, 80–89%</span>
-    <span><b class="badge S">S</b> Satisfactory, 70–79%</span>
-    <span><b class="badge N">N</b> Needs improvement, below 70%</span>
-  </section>
-  <p class="hint">Tap a percentage to edit it. The letter updates automatically.</p>
-  <ul id="classes" class="classes"></ul>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The S Interrogation</title>
+<meta name="claude:search" content="A two-player voice deduction game in a 3D interrogation room. Each player takes a role, answers an eccentric detective’s questions about a mystery culprit, and tries to lower their suspicion. A social deduction and detective roleplay game.">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>The S Interrogation</h1>
+<div id="room"></div>
+<div class="row"><button id="music">Music: off</button><button id="voice">Detective voice: on</button><button id="reset">Restart game</button></div>
+<label><small>Or play your own audio file (stays on your device) <input type="file" id="file" accept="audio/*"></small></label>
+<p id="status" role="status">Entering the room…</p>
+<section id="lobby">
+<p>Someone called the Lamplighter pastes officials’ secrets on lamp posts. Each official dies within a day. Detective S thinks it may be one of you.</p>
+<div class="row"><button class="go" id="make">Create lobby</button><input id="code" placeholder="Lobby code" maxlength="4" size="10" autocapitalize="characters"><button id="join">Join lobby</button></div>
+<div id="inside" hidden><h2 id="room-code"></h2>
+<input id="name" placeholder="Your name" maxlength="20">
+<div class="row"><button data-r="student">Sit as the gifted student</button><button data-r="officer">Sit as the task force officer</button></div>
+<div id="seats" class="card" style="white-space:pre-line"></div>
+<div class="row"><button class="go" id="start">I’m ready</button><button id="solo">Practise alone</button></div>
+<p><small>Send your friend this page with Share. Talk on a call or sit together. The game starts when you both tap ready.</small></p></div>
+</section>
+<section id="game" hidden>
+<div id="meters"></div>
+<details class="card"><summary>Your private file (don’t show your friend)</summary><p id="file2"></p></details>
+<div id="log" aria-live="polite"></div>
+<div id="answer">
+<textarea id="text" placeholder="Speak with the mic, or type your defence"></textarea>
+<div class="row"><button id="mic">Start speaking</button><button class="go" id="send">Answer S</button><button id="again">Replay question</button></div>
+</div></section>
 </main>
-<script src="script.js"></script>
-</body>
-</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script></body></html>
