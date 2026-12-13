@@ -96,6 +96,9 @@ try{
  (function loop(t){const x=still?0:Math.sin((t||0)/1400)*.25;lamp.position.set(x,1.5,.2);shade.position.set(x,1.65,.2);orb.scale.setScalar(talking?1+Math.abs(Math.sin(t/90))*.5:1);R.render(sc,cam);requestAnimationFrame(loop)})();
 }catch(e){$("room").hidden=true}
 
+const msg=t=>$("msg").textContent=t;
+$("make").onclick=$("join").onclick=()=>msg("Not connected yet. Wait a few seconds and tap again. If this stays, open the published link while signed in to Claude.");
+
 (async()=>{
  render();
  const c=window.claude;if(!c){$("status").textContent="Open the published link to play.";return}
@@ -104,15 +107,15 @@ try{
   d.onFinal(({text})=>$("text").value=($("text").value+" "+text).trim());
   d.onState(({state})=>{listening=state==="listening";$("mic").textContent=listening?"Stop speaking":"Start speaking"})});
  const db=await c.use("db");
- if(!db){$("status").textContent="Multiplayer is unavailable here (are you signed in?). Solo practice only.";$("inside").hidden=false;return}
+ if(!db){msg("Lobbies aren’t available in this view. Open the published link while signed in to Claude.");$("status").textContent="Multiplayer is unavailable here (are you signed in?). Solo practice only.";$("inside").hidden=false;return}
  let stop;
  async function enter(code,create){
-  try{const d=db.doc("rooms/"+code);
+  try{msg(create?"Creating lobby…":"Joining…");const d=db.doc("rooms/"+code);
    if(create)await d.set({on:false,over:"",log:[],pa:null,pb:null,rpa:false,rpb:false});
-   else if(!(await d.get()).exists){$("status").textContent="No lobby has that code. Check it with your friend.";return}
-   stop?.();doc=d;S={};spoken=-1;$("inside").hidden=false;$("room-code").textContent="Lobby code: "+code;
+   else if(!(await d.get()).exists){msg("No lobby has that code. Check it with your friend.");return}
+   stop?.();doc=d;S={};spoken=-1;msg("");$("inside").hidden=false;$("room-code").textContent="Lobby code: "+code;
    stop=d.onSnapshot(s=>{S=s.exists?{...s.data()}:{};render()},()=>$("status").textContent="Lost the connection to the lobby. Reload the page.");
-  }catch(e){fail()}
+  }catch(e){msg("Couldn’t open the lobby ("+(e.code||e.message||"unknown error")+"). Reload and try again.")}
  }
  $("make").onclick=()=>enter(Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ"[Math.random()*23|0]).join(""),true);
  $("join").onclick=()=>{const c=$("code").value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(c))enter(c,false);else $("status").textContent="Enter the four-letter lobby code."};
