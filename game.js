@@ -97,7 +97,7 @@ try{
 }catch(e){$("room").hidden=true}
 
 const msg=t=>$("msg").textContent=t;
-$("make").onclick=$("join").onclick=()=>msg("Not connected yet. Wait a few seconds and tap again. If this stays, open the published link while signed in to Claude.");
+$("make").onclick=$("join").onclick=()=>msg(window.claude?"Still waiting for multiplayer. Keep this open for a minute, then tap again. If it never connects, open the link in Chrome or Safari and sign in to Claude.":"This is a downloaded copy or preview, which can’t create lobbies. Open the claude.ai link instead.");
 
 (async()=>{
  render();
@@ -108,6 +108,7 @@ $("make").onclick=$("join").onclick=()=>msg("Not connected yet. Wait a few secon
   d.onState(({state})=>{listening=state==="listening";$("mic").textContent=listening?"Stop speaking":"Start speaking"})});
  const db=await c.use("db");
  if(!db){msg("Lobbies aren’t available in this view. Open the published link while signed in to Claude.");$("status").textContent="Multiplayer is unavailable here (are you signed in?). Solo practice only.";$("inside").hidden=false;return}
+ msg("Multiplayer connected. Create or join a lobby.");
  let stop;
  async function enter(code,create){
   try{msg(create?"Creating lobby…":"Joining…");const d=db.doc("rooms/"+code);
